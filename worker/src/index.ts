@@ -18,8 +18,9 @@ import { readJsonWithCap } from "./http";
 import { isCrossSite, isJsonContentType, LIMITER_PERIOD_SECONDS, limiterFor, withinRateLimit, type GuardEnv } from "./guard";
 import { API_CSP, withSecurityHeaders } from "./headers";
 import { PAGE_CSP_HEADER } from "../../scripts/lib/csp.mjs";
+import { handleCast, type CastEnv } from "./cast";
 
-export interface Env extends GuardEnv {
+export interface Env extends GuardEnv, CastEnv {
   DB: D1Database;
   ASSETS: Fetcher;
   BUILD_TAG?: string;
@@ -203,6 +204,7 @@ async function route(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method === "POST" && url.pathname === "/e") return handleEvent(request, env);
   if (request.method === "POST" && url.pathname === "/feedback") return handleFeedback(request, env);
   if (request.method === "GET" && url.pathname === "/healthz") return handleHealthz(env);
+  if (request.method === "GET" && url.pathname.startsWith("/cast/")) return handleCast(env, url.pathname);
 
   // Not a Worker route: whatever Workers Static Assets has at this path.
   // With run_worker_first limited to the Worker's own routes, this is

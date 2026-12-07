@@ -54,5 +54,13 @@ function setupFeedback(): void {
   });
 }
 
+// One count per clip per page load, the first time a visitor plays it.
+function setupAuditions(): void {
+  document.querySelectorAll<HTMLAudioElement>("audio[data-audition]").forEach((clip) => {
+    clip.addEventListener("play", () => sendEvent("audition_played"), { once: true });
+  });
+}
+
 sendEvent("page_view");
+setupAuditions();
 setupFeedback();

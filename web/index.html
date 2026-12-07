@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="build" content="__BUILD__" />
-    <meta name="description" content="Troupe: one unit of value, served plainly." />
+    <meta name="description" content="Troupe: your words, a character's voice, played in the open. Synthetic, clone-guarded character voices for roleplay, TTRPG and streaming." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='currentColor' stroke-width='1.6'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="../design/tokens.css" />
     <link rel="stylesheet" href="./src/style.css" />
@@ -13,16 +13,47 @@
   <body>
     <main class="page">
       <header class="page-header">
-        <p class="eyebrow">Agentique product</p>
+        <p class="eyebrow">Alpha, Windows</p>
         <h1>Troupe</h1>
-        <p class="value-line">One unit of value, served plainly, from day one.</p>
+        <p class="value-line">Your words. A character's voice. Played in the open.</p>
+        <p class="muted">Troupe turns your voice into a written character, live, in Discord, games and streams. You keep your words and your accent; the character supplies the voice. Every character is synthetic: none is a copy of a real person.</p>
       </header>
 
+      <section class="card" aria-labelledby="cast-title">
+        <h2 id="cast-title">Hear the cast</h2>
+        <p class="muted">The same lines, in English and Hindi, spoken by a synthetic male voice and played by each character.</p>
+        <ul class="cast">
+          <li class="cast-member">
+            <h3>Ananya</h3>
+            <p>Bright, warm, quick to laugh. In her twenties.</p>
+            <audio controls preload="none" src="/cast/anaya.ogg" data-audition>Your browser cannot play this clip.</audio>
+            <p class="recipe">Made from Kokoro voice <code>hf_alpha</code>, trained on 44 minutes of synthetic speech.</p>
+          </li>
+          <li class="cast-member">
+            <h3>Zara</h3>
+            <p>Calm, low, unhurried. In her twenties.</p>
+            <audio controls preload="none" src="/cast/zara.ogg" data-audition>Your browser cannot play this clip.</audio>
+            <p class="recipe">Made from Kokoro voice <code>hf_beta</code>, trained on 40 minutes of synthetic speech.</p>
+          </li>
+        </ul>
+        <p class="muted">Six more characters are in training: Meher, Sana, Ayesha, Rida, Ira and Zoya.</p>
+      </section>
+
+      <section class="card" aria-labelledby="open-title">
+        <h2 id="open-title">Played in the open</h2>
+        <ul class="plain">
+          <li>A character says who she is when she goes on air, unless everyone at your table already knows.</li>
+          <li>Every second Troupe plays is marked as synthetic.</li>
+          <li>No character is cloned from a real person, and Troupe cannot load one.</li>
+          <li>Troupe is for roleplay, tabletop games, VTubing, streaming and protection. It is not for dating, phone calls, pranks or passing as someone you are not.</li>
+        </ul>
+      </section>
+
       <section class="card" id="feedback-card">
-        <h2>Tell us what is missing</h2>
-        <p class="muted">A sentence is enough. It goes straight to the people building this.</p>
+        <h2>Want the alpha?</h2>
+        <p class="muted">Windows with an NVIDIA graphics card, free or pay what you want, from the week of 14 December. Tell us what you would play, and where.</p>
         <form id="feedback-form" novalidate>
-          <label for="feedback-text">Feedback</label>
+          <label for="feedback-text">Your note</label>
           <textarea id="feedback-text" name="text" maxlength="2000" rows="3" required></textarea>
           <button type="submit">Send</button>
           <p id="feedback-status" role="status" aria-live="polite"></p>
