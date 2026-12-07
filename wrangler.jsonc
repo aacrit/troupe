@@ -29,7 +29,7 @@
     // costs no Worker invocation (the free plan's 100,000 a day are shared by
     // the whole account). A path that matches no asset still falls through
     // to the Worker, which answers 404. Add a product's API routes here.
-    "run_worker_first": ["/e", "/feedback", "/healthz", "/api/*"]
+    "run_worker_first": ["/e", "/feedback", "/healthz", "/api/*", "/cast/*"]
   },
   // Per-client rate limit (worker/src/guard.ts). The binding counts per
   // client network in memory at each Cloudflare location and stores
@@ -38,6 +38,8 @@
   "ratelimits": [
     { "name": "RL_API", "namespace_id": "7701", "simple": { "limit": 20, "period": 10 } }
   ],
+  // Cast audition clips (worker/src/cast.ts). Media never goes in git.
+  "r2_buckets": [{ "binding": "CAST", "bucket_name": "troupe-cast" }],
   "d1_databases": [
     {
       "binding": "DB",
