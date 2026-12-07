@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="build" content="__BUILD__" />
+    <meta name="description" content="Troupe: one unit of value, served plainly." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='currentColor' stroke-width='1.6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../design/tokens.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>Troupe</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Agentique product</p>
+        <h1>Troupe</h1>
+        <p class="value-line">One unit of value, served plainly, from day one.</p>
+      </header>
+
+      <section class="card" id="feedback-card">
+        <h2>Tell us what is missing</h2>
+        <p class="muted">A sentence is enough. It goes straight to the people building this.</p>
+        <form id="feedback-form" novalidate>
+          <label for="feedback-text">Feedback</label>
+          <textarea id="feedback-text" name="text" maxlength="2000" rows="3" required></textarea>
+          <button type="submit">Send</button>
+          <p id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <a href="./privacy.html">Privacy</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
